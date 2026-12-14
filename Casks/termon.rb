@@ -1,6 +1,6 @@
 cask "termon" do
-  version "0.1.1"
-  sha256 "92d7e621d55ce5a2f4bba9d6ef4cfaa1f860f33106d7411105bd5ef918e2a207"
+  version "0.1.2"
+  sha256 "8fcb52268876486f8776a98b75efaacbbae034e0fed822fdbca6119445f97101"
 
   url "https://github.com/mdsohelmia/termon/releases/download/v#{version}/Termon-#{version}-macos-universal.dmg"
   name "Termon"
@@ -16,6 +16,19 @@ cask "termon" do
 
   app "Termon.app"
 
+  # Termon isn't notarized yet, so macOS would refuse the first open. The
+  # download is already checked against the sha256 above; clearing the
+  # quarantine flag spares users the Open Anyway step.
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/Termon.app"],
+        writable_paths: ["Termon.app"],
+        writable_base:  :appdir
+  end
+
+  # Upgrades and uninstalls quit a running Termon first.
+  uninstall quit: "dev.termon.Termon"
+
   zap trash: [
     "~/Library/Application Support/dev.termon.Termon",
     "~/Library/Caches/dev.termon.Termon",
@@ -24,9 +37,8 @@ cask "termon" do
   ]
 
   caveats <<~EOS
-    Termon is not notarized by Apple yet, so macOS blocks the first open.
-    Open it once, click Done, then System Settings → Privacy & Security →
-    Open Anyway. Or, from a terminal:
-      xattr -dr com.apple.quarantine "#{appdir}/Termon.app"
+    Termon is not notarized by Apple yet. Homebrew cleared the quarantine
+    flag after checking the download, so it opens without the Gatekeeper
+    prompt.
   EOS
 end
