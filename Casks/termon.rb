@@ -1,6 +1,6 @@
 cask "termon" do
-  version "0.1.2"
-  sha256 "8fcb52268876486f8776a98b75efaacbbae034e0fed822fdbca6119445f97101"
+  version "0.1.3"
+  sha256 "167ba1865035ee181b6f809326bafd99d71df8519716c47f6a71d1cbfd4911bd"
 
   url "https://github.com/mdsohelmia/termon/releases/download/v#{version}/Termon-#{version}-macos-universal.dmg"
   name "Termon"
